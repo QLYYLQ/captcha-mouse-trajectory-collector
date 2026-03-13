@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}web_mouse - CAPTCHA Selector{% endblock %}
+{% block content %}
+<h1>CAPTCHA Behavior Collector</h1>
+<p class="subtitle">Select a CAPTCHA type to start collecting human behavior data.</p>
+<div class="cards">
+    <a href="/captcha/recaptcha" class="card">
+        <h3>reCAPTCHA v2</h3>
+        <p>Google reCAPTCHA checkbox challenge (test key)</p>
+    </a>
+    <a href="/captcha/hcaptcha" class="card">
+        <h3>hCaptcha</h3>
+        <p>hCaptcha image challenge (test key)</p>
+    </a>
+    <a href="/captcha/turnstile" class="card">
+        <h3>Turnstile</h3>
+        <p>Cloudflare Turnstile interactive challenge (test key)</p>
+    </a>
+    <a href="/captcha/geetest" class="card">
+        <h3>GeeTest v4</h3>
+        <p>GeeTest slide/click puzzle (iframe demo)</p>
+    </a>
+</div>
+{% endblock %}

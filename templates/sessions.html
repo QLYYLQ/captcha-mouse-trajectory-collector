@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}web_mouse - Sessions{% endblock %}
+{% block content %}
+<h1>Sessions</h1>
+<p class="subtitle">Collected behavior data sessions.</p>
+<div id="sessions-table">
+    <p class="empty-state">Loading...</p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+    async function loadSessions() {
+        var container = document.getElementById("sessions-table");
+        try {
+            var resp = await fetch("/api/sessions");
+            var data = await resp.json();
+            var sessions = data.sessions;
+            if (sessions.length === 0) {
+                container.innerHTML = '<p class="empty-state">No sessions yet. Go solve some CAPTCHAs!</p>';
+                return;
+            }
+            var html = '<table><thead><tr>';
+            html += '<th>ID</th><th>Type</th><th>Created</th><th>Status</th><th>Events</th><th>Export</th>';
+            html += '</tr></thead><tbody>';
+            sessions.forEach(function (s) {
+                var status = s.completed_at
+                    ? (s.captcha_solved ? "Solved" : "Failed")
+                    : "In progress";
+                var created = new Date(s.created_at).toLocaleString();
+                html += '<tr>';
+                html += '<td>' + s.id + '</td>';
+                html += '<td>' + s.captcha_type + '</td>';
+                html += '<td>' + created + '</td>';
+                html += '<td>' + status + '</td>';
+                html += '<td>' + s.event_count + '</td>';
+                html += '<td><a href="/api/sessions/' + s.id + '/export">Download</a></td>';
+                html += '</tr>';
+            });
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        } catch (err) {
+            container.innerHTML = '<p class="empty-state">Failed to load sessions.</p>';
+        }
+    }
+    document.addEventListener("DOMContentLoaded", loadSessions);
+})();
+</script>
+{% endblock %}

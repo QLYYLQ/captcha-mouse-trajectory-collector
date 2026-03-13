@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}web_mouse - hCaptcha{% endblock %}
+{% block head %}
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+{% endblock %}
+{% block content %}
+<a href="/" class="back-link">&larr; Back</a>
+<h1>hCaptcha</h1>
+<p class="subtitle">Solve the CAPTCHA. Behavior is being recorded.</p>
+<div id="captcha-container" data-captcha-type="hcaptcha" class="captcha-area">
+    <div class="captcha-widget">
+        <div class="h-captcha"
+             data-sitekey="10000000-ffff-ffff-ffff-000000000001"
+             data-callback="onCaptchaSolved">
+        </div>
+    </div>
+    <div class="controls">
+        <label><input type="checkbox" id="loop-toggle" checked> Loop mode</label>
+    </div>
+</div>
+{% endblock %}

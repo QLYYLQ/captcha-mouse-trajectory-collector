@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}web_mouse - reCAPTCHA{% endblock %}
+{% block head %}
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+{% endblock %}
+{% block content %}
+<a href="/" class="back-link">&larr; Back</a>
+<h1>reCAPTCHA v2</h1>
+<p class="subtitle">Solve the CAPTCHA. Behavior is being recorded.</p>
+<div id="captcha-container" data-captcha-type="recaptcha" class="captcha-area">
+    <div class="captcha-widget">
+        <div class="g-recaptcha"
+             data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
+             data-callback="onCaptchaSolved">
+        </div>
+    </div>
+    <div class="controls">
+        <label><input type="checkbox" id="loop-toggle" checked> Loop mode</label>
+    </div>
+</div>
+{% endblock %}

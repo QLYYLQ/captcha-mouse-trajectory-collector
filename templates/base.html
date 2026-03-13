@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}web_mouse{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <nav>
+        <span class="logo">web_mouse</span>
+        <a href="/">CAPTCHAs</a>
+        <a href="/sessions">Sessions</a>
+    </nav>
+    <div class="status-bar">
+        <span>Session: <strong id="session-id">-</strong></span>
+        <span>Events: <strong id="event-count">0</strong></span>
+        <span>Status: <span id="status-indicator" class="status idle">idle</span></span>
+    </div>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <script src="/static/js/tracker.js"></script>
+    <script src="/static/js/sender.js"></script>
+    <script src="/static/js/session.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

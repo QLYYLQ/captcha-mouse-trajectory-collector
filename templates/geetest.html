@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}web_mouse - GeeTest{% endblock %}
+{% block content %}
+<a href="/" class="back-link">&larr; Back</a>
+<h1>GeeTest v4</h1>
+<p class="subtitle">Solve the CAPTCHA in the iframe below. Click "I solved it" when done.</p>
+<div id="captcha-container" data-captcha-type="geetest" class="captcha-area">
+    <div class="captcha-widget">
+        <iframe class="geetest-iframe"
+                src="https://gt4.geetest.com/demov4/index-en.html"
+                sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+                title="GeeTest Demo">
+        </iframe>
+    </div>
+    <div class="controls">
+        <button id="manual-complete" class="btn btn-primary">I solved it</button>
+        <label><input type="checkbox" id="loop-toggle" checked> Loop mode</label>
+    </div>
+</div>
+{% endblock %}
